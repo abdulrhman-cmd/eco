@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+pipeline/**/raw/
+*.zip
+.DS_Store

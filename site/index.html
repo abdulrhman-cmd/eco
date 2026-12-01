@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>American Economy Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="hark-charts.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="x-head">
+        <div class="x-head__title">
+          <h1 id="x-title">American Economy Explorer</h1>
+          <p id="x-subtitle">Explore the complete structure of the United States economy.</p>
+        </div>
+        <span class="x-badge" id="x-badge">Data retrieved 2026-11-30 · NIPA 2026 vintage · I-O year 2023</span>
+        <div class="x-tools">
+          <label class="fineprint" for="x-year" id="x-year-label">Year</label>
+          <select class="x-field" id="x-year"></select>
+          <div class="x-lang" id="x-lang" role="group" aria-label="Language">
+            <button type="button" data-lang="en" lang="en" aria-pressed="true" disabled>EN</button>
+            <button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+          </div>
+          <button class="x-toggle" id="theme-btn" type="button" aria-label="Switch theme"></button>
+        </div>
+      </header>
+      <div class="x-app">
+        <nav class="x-side" id="x-side" aria-label="Sections"></nav>
+        <main class="main x-view" id="x-view"></main>
+        <aside class="x-panel" id="x-panel" aria-live="polite"></aside>
+      </div>
+      <footer class="foot">
+        <p id="x-foot">Sources: U.S. Bureau of Economic Analysis, Bureau of Labor Statistics, U.S. Treasury.</p>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"
+          ><span class="hark-mark"></span><span>built by hark</span></a
+        >
+      </footer>
+    </div>
+    <script type="application/json" id="econ-data" src="economy_data.json"></script>
+    <script type="application/json" id="names-ar" src="names_ar.json"></script>
+    <script type="application/json" id="states-data" src="states_data.json"></script>
+    <script type="application/json" id="trade-data" src="trade_data.json"></script>
+    <script type="application/json" id="services-data" src="services_data.json"></script>
+    <script src="hark.js"></script>
+    <script src="chart.js"></script>
+    <script src="datalabels.js"></script>
+    <script src="hark-charts.js"></script>
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+    <script src="consumption.js"></script>
+    <script src="industries.js"></script>
+    <script src="connections.js"></script>
+    <script src="income.js"></script>
+    <script src="states.js"></script>
+    <script src="states-detail.js"></script>
+    <script src="trade.js"></script>
+    <script src="trade-detail.js"></script>
+    <script src="services.js"></script>
+    <script src="services-partners.js"></script>
+    <script src="services-digital.js"></script>
+    <script src="history.js"></script>
+    <script src="methodology.js"></script>
+    <script src="search.js"></script>
+  </body>
+</html>
