@@ -589,7 +589,10 @@
   /* ---------- Language state ---------- */
   function fromHash() {
     var h = root.location ? root.location.hash : "", m = h.match(/[?&#]lang=(en|ar)\b/);
-    if (!m) return null;
+    if (!m) { // also accept ?lang=ar in the query string, as the README documents
+      var q = root.location ? root.location.search.match(/[?&]lang=(en|ar)\b/) : null;
+      return q ? q[1] : null;
+    }
     try { // keep routing hashes clean; the language lives in memory from here on
       var clean = h.replace(/[?&]lang=(en|ar)\b/, "").replace(/^#lang=(en|ar)\b/, "#").replace(/\?$/, "");
       root.history.replaceState(null, "", clean === "#" ? root.location.pathname + root.location.search : clean);

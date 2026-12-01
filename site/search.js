@@ -155,7 +155,7 @@
       var gs = query(raw), total = 0;
       gs.forEach(function (g, gi) {
         total += g.total; html += group("x-gs-g" + gi, esc(t("srch.t." + g.ty)) + " <span>· " + E.num(g.total) + "</span>", g.items.map(function (e) {
-          var main = ar && e.ar ? e.ar : e.en, other = ar ? (e.ar ? e.en : "") : e.ar, ol = ar ? "en" : "ar", v = e.val ? e.val() : "";
+          var main = ar && e.ar ? e.ar : e.en, other = ar && e.ar ? e.en : "", ol = ar ? "en" : "ar", v = e.val ? e.val() : "";
           return opt('<span class="x-gs__name"><span lang="' + (ar && e.ar ? "ar" : "en") + '" dir="auto">' + hl(main, q, toks) + "</span>" +
             (other ? '<small lang="' + ol + '" dir="' + (ol === "ar" ? "rtl" : "ltr") + '">' + hl(other, q, toks) + "</small>" : "") + "</span>" +
             '<span class="x-gs__meta"><span class="pill">' + esc(t("srch.c." + e.ty)) + "</span>" + (e.codes[0] ? E.bdi(esc(e.codes[0])) : "") + (v ? "<span>" + esc(v) + "</span>" : "") + "</span>", { e: e });

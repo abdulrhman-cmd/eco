@@ -184,7 +184,7 @@
     panelItem(item);
   }
   function sankey(r) {
-    var L = leontief(), A = r.A, d1 = topIdx(r.direct, 6), d2 = topIdx(r.indirect, 8);
+    var LI = leontief(), A = r.A, d1 = topIdx(r.direct, 6), d2 = topIdx(r.indirect, 8);
     var rest = function (top) { var s = {}; top.forEach(function (i) { s[i] = 1; }); var o = []; for (var i = 0; i < NI; i++) if (!s[i]) o.push(i); return o; };
     var g = function (idx, v, name) { return { name: name, v: idx.reduce(function (s, i) { return s + v[i]; }, 0), m: idx }; };
     var c1 = d1.map(function (i) { return g([i], r.direct, nm(IO.industries[i].name)); }).concat([g(rest(d1), r.direct, t("sankey.otherDirect")), { name: t("dollar.importedFinal"), v: r.importsFinal, m: [], imp: true }]);
@@ -199,7 +199,7 @@
     c1.forEach(function (n) { out.push(ribbon(X[0] + nw, src.y + src.so, src.y + src.so + n.h, X[1], n.y, n.y + n.h).replace("</title>", esc(n.name) + " " + usd(n.v) + "</title>")); src.so += n.h; });
     c1.forEach(function (a) {
       if (a.imp) return;
-      var flows = c2.map(function (b) { var s = 0; a.m.forEach(function (i) { b.m.forEach(function (j) { s += (L[j][i] - (i === j ? 1 : 0)) * r.direct[i]; }); }); return Math.max(0, s); });
+      var flows = c2.map(function (b) { var s = 0; a.m.forEach(function (i) { b.m.forEach(function (j) { s += (LI[j][i] - (i === j ? 1 : 0)) * r.direct[i]; }); }); return Math.max(0, s); });
       var ft = sum(flows) || 1;
       flows.forEach(function (f, bi) {
         var b = c2[bi], th = f * k, sh = a.h * f / ft; if (th < 0.05) return;

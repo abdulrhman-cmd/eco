@@ -16,3 +16,6 @@ An interactive, bilingual (English / العربية, full RTL) explorer of the U
 
 ## Data rules
 Every figure carries its source, year, unit and methodology. Missing values are shown as "not published". No API keys are stored in this repository.
+
+## Deploy
+The app reads its data from inline `<script type="application/json">` blocks, so `site/index.html` cannot load the JSON files by `src`. Run `python3 tools/bundle.py` to build `dist/`, a self-contained static copy with the data inlined. `dist/` is committed so static hosts (Cloudflare Pages: no build command, output directory `dist`) can serve it directly. Re-run the script after any change in `site/`.
